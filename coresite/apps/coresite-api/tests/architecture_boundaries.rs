@@ -11,7 +11,9 @@ use std::{
 
 fn rust_files(root: &Path) -> Vec<PathBuf> {
     let mut files = Vec::new();
-    if !root.exists() { return files; }
+    if !root.exists() {
+        return files;
+    }
     let mut pending = vec![root.to_path_buf()];
     while let Some(directory) = pending.pop() {
         let entries = fs::read_dir(&directory)
@@ -55,8 +57,14 @@ fn src_root() -> PathBuf {
 #[test]
 fn domain_layer_does_not_depend_on_frameworks_or_outer_layers() {
     let forbidden = [
-        "axum::", "tokio::", "sqlx::", "reqwest::", "hyper::",
-        "crate::infrastructure", "crate::interface", "crate::application",
+        "axum::",
+        "tokio::",
+        "sqlx::",
+        "reqwest::",
+        "hyper::",
+        "crate::infrastructure",
+        "crate::interface",
+        "crate::application",
     ];
     assert_no_forbidden_imports(
         &src_root().join("domains"),
@@ -68,8 +76,12 @@ fn domain_layer_does_not_depend_on_frameworks_or_outer_layers() {
 #[test]
 fn application_layer_does_not_depend_on_transport_or_concrete_adapters() {
     let forbidden = [
-        "axum::", "sqlx::", "reqwest::", "hyper::",
-        "crate::infrastructure", "crate::interface",
+        "axum::",
+        "sqlx::",
+        "reqwest::",
+        "hyper::",
+        "crate::infrastructure",
+        "crate::interface",
     ];
     assert_no_forbidden_imports(
         &src_root().join("application"),
@@ -92,19 +104,36 @@ fn interface_layer_does_not_access_persistence_implementations() {
 fn domain_modules_do_not_import_other_domain_internals_directly() {
     let domains_root = src_root().join("domains");
     for file in rust_files(&domains_root) {
-        let relative = file.strip_prefix(&domains_root)
+        let relative = file
+            .strip_prefix(&domains_root)
             .expect("domain source must be under domains/");
         let components: Vec<_> = relative.components().collect();
-        let Some(owner_component) = components.first() else { continue };
+        let Some(owner_component) = components.first() else {
+            continue;
+        };
         let owner = owner_component.as_os_str().to_string_lossy();
         let source = source_text(&file);
 
         for target in [
-            "organizations", "malls", "tenants", "leasing", "stores",
-            "catalog", "inventory", "pricing", "pos", "sales", "refunds",
-            "settlements", "customers", "subscriptions", "reporting",
+            "organizations",
+            "malls",
+            "tenants",
+            "leasing",
+            "stores",
+            "catalog",
+            "inventory",
+            "pricing",
+            "pos",
+            "sales",
+            "refunds",
+            "settlements",
+            "customers",
+            "subscriptions",
+            "reporting",
         ] {
-            if target == owner { continue; }
+            if target == owner {
+                continue;
+            }
             let direct_internal = format!("crate::domains::{target}::");
             assert!(
                 !source.contains(&direct_internal),

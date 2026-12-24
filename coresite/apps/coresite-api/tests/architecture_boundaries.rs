@@ -357,7 +357,7 @@ fn negative_fixture_detects_aliased_cross_domain_import() {
     assert!(
         violations
             .iter()
-            .any(|violation| violation.contains("domain sales")), 
+            .any(|violation| violation.contains("domain sales")),
         "aliased import was not detected: {violations:?}"
     );
 }
@@ -374,7 +374,7 @@ fn negative_fixture_detects_cross_domain_expression_path() {
     assert!(
         violations
             .iter()
-            .any(|violation| violation.contains("domain settlements")), 
+            .any(|violation| violation.contains("domain settlements")),
         "expression path was not detected: {violations:?}"
     );
 }
@@ -389,7 +389,7 @@ fn negative_fixture_detects_forbidden_framework_alias() {
     assert!(
         violations
             .iter()
-            .any(|violation| violation.contains("axum")), 
+            .any(|violation| violation.contains("axum")),
         "aliased framework import was not detected: {violations:?}"
     );
 }
@@ -404,7 +404,7 @@ fn negative_fixture_detects_forbidden_type_path() {
     assert!(
         violations
             .iter()
-            .any(|violation| violation.contains("sqlx")), 
+            .any(|violation| violation.contains("sqlx")),
         "type path dependency was not detected: {violations:?}"
     );
 }

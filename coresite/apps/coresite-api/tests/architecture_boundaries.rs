@@ -62,9 +62,7 @@ impl Layer {
                 &["crate", "infrastructure"],
                 &["crate", "interface"],
             ],
-            Layer::Infrastructure => &[
-                &["crate", "interface"],
-            ],
+            Layer::Infrastructure => &[&["crate", "interface"]],
             Layer::Interface => &[
                 &["sqlx"],
                 &["reqwest"],
@@ -126,7 +124,11 @@ fn rust_files(root: &Path) -> Vec<PathBuf> {
 }
 
 fn validate_layout(root: &Path) {
-    assert!(root.is_dir(), "src directory is missing: {}", root.display());
+    assert!(
+        root.is_dir(),
+        "src directory is missing: {}",
+        root.display()
+    );
 
     for layer in ["application", "infrastructure", "interface"] {
         rust_files(&root.join(layer));
@@ -249,10 +251,7 @@ fn layer_violations(source: &str, layer: Layer) -> Result<Vec<String>, String> {
     Ok(violations)
 }
 
-fn cross_domain_violations(
-    source: &str,
-    owner: &str,
-) -> Result<Vec<String>, String> {
+fn cross_domain_violations(source: &str, owner: &str) -> Result<Vec<String>, String> {
     let paths = parsed_paths(source)?;
     let mut violations = Vec::new();
 
@@ -356,7 +355,9 @@ fn negative_fixture_detects_aliased_cross_domain_import() {
 
     let violations = cross_domain_violations(source, "pos").unwrap();
     assert!(
-        violations.iter().any(|violation| violation.contains("domain sales")),
+        violations
+            .iter()
+            .any(|violation| violation.contains("domain sales")), 
         "aliased import was not detected: {violations:?}"
     );
 }
@@ -371,7 +372,9 @@ fn negative_fixture_detects_cross_domain_expression_path() {
 
     let violations = cross_domain_violations(source, "sales").unwrap();
     assert!(
-        violations.iter().any(|violation| violation.contains("domain settlements")),
+        violations
+            .iter()
+            .any(|violation| violation.contains("domain settlements")), 
         "expression path was not detected: {violations:?}"
     );
 }
@@ -384,7 +387,9 @@ fn negative_fixture_detects_forbidden_framework_alias() {
 
     let violations = layer_violations(source, Layer::Domain).unwrap();
     assert!(
-        violations.iter().any(|violation| violation.contains("axum")),
+        violations
+            .iter()
+            .any(|violation| violation.contains("axum")), 
         "aliased framework import was not detected: {violations:?}"
     );
 }
@@ -397,7 +402,9 @@ fn negative_fixture_detects_forbidden_type_path() {
 
     let violations = layer_violations(source, Layer::Application).unwrap();
     assert!(
-        violations.iter().any(|violation| violation.contains("sqlx")),
+        violations
+            .iter()
+            .any(|violation| violation.contains("sqlx")), 
         "type path dependency was not detected: {violations:?}"
     );
 }

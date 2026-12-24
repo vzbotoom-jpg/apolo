@@ -88,7 +88,7 @@ dependencies = [
  "axum",
  "serde",
  "serde_json",
- "syn",
+ "syn 2.0.119",
  "tokio",
  "tracing",
  "tracing-subscriber",
@@ -451,6 +451,17 @@ checksum = "6c82ecb6d3ec0fdcb95f7888314ae961077031c05fb6977ed0f27dab5433f17b"
 dependencies = [
  "libc",
  "windows-sys",
+]
+
+[[package]]
+name = "syn"
+version = "2.0.119"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "unicode-ident",
 ]
 
 [[package]]

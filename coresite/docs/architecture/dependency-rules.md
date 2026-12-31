@@ -53,7 +53,7 @@ CoreSite menggunakan empat logical layers:
 1. Domain Layer
 2. Application Layer
 3. Infrastructure Layer
-4. Interface Layer
+4. Presentation Layer
 
 **Proposed dependency model:**
 
@@ -63,7 +63,7 @@ CoreSite menggunakan empat logical layers:
           +----------+----------+
           |          |          |
           v          v          v
-      Interface  Application Infrastructure
+      Presentation  Application Infrastructure
           |          |          |
           |          v          |
           |        Domain       |
@@ -82,17 +82,17 @@ Diagram ini menunjukkan hubungan konseptual, bukan izin bagi semua layer untuk s
 | Domain | Domain internal sendiri | Allowed |
 | Domain | Application | Forbidden |
 | Domain | Infrastructure | Forbidden |
-| Domain | Interface | Forbidden |
+| Domain | Presentation | Forbidden |
 | Application | Domain internal sendiri | Allowed |
 | Application | Application contracts | Allowed |
 | Application | Infrastructure | Forbidden |
-| Application | Interface | Forbidden |
+| Application | Presentation | Forbidden |
 | Infrastructure | Application ports | Allowed |
 | Infrastructure | Domain types | Allowed when required |
-| Infrastructure | Interface | Forbidden |
-| Interface | Application capabilities | Allowed |
-| Interface | Domain internals | Forbidden |
-| Interface | Infrastructure implementation | Forbidden |
+| Infrastructure | Presentation | Forbidden |
+| Presentation | Application capabilities | Allowed |
+| Presentation | Domain internals | Forbidden |
+| Presentation | Infrastructure implementation | Forbidden |
 | Bootstrap | Layer composition | Allowed |
 
 **Core rule:** Dependencies point inward toward business policy. Concrete infrastructure implementations are assembled by the composition root.
@@ -287,9 +287,9 @@ It must not become the owner of business policy.
 
 Infrastructure must not expose its implementation as a dependency for unrelated domains.
 
-### DR-009 — Interface Layer Isolation
+### DR-009 — Presentation Layer Isolation
 
-Interface handles external input and output.
+Presentation handles external input and output.
 
 HTTP handlers must:
 
@@ -368,13 +368,13 @@ External network requests must not be performed while a database transaction is 
 
 Workflow-specific isolation levels, locking, retries, and compensation behavior remain **TBD**.
 
-## 7. Interface and API Rules
+## 7. Presentation and API Rules
 
 ### DR-014 — Transport Independence
 
 Domain and Application code must not depend on HTTP-specific concepts.
 
-Examples of forbidden dependencies outside Interface:
+Examples of forbidden dependencies outside Presentation:
 
 - `axum::extract::State`
 - `axum::Json`
@@ -385,7 +385,7 @@ Application contracts should remain usable independently of the HTTP transport.
 
 ### DR-015 — DTO Mapping
 
-HTTP request and response DTOs belong to Interface.
+HTTP request and response DTOs belong to Presentation.
 
 Do not use HTTP DTOs as domain entities or persistence models.
 
@@ -395,7 +395,7 @@ The mapping flow is:
 HTTP Request
      |
      v
-Interface DTO
+Presentation Request DTO
      |
      v
 Application Input
@@ -407,7 +407,7 @@ Domain Operation
 Application Output
      |
      v
-Interface Response DTO
+Presentation Response DTO
      |
      v
 HTTP Response
@@ -614,7 +614,7 @@ Each layer should expose errors appropriate to its responsibility.
 - Domain errors describe business rule failures.
 - Application errors describe use-case outcomes and orchestration failures.
 - Infrastructure errors describe adapter and technical failures.
-- Interface errors map application outcomes to transport responses.
+- Presentation errors map application outcomes to transport responses.
 
 Infrastructure errors must not leak directly into HTTP responses.
 
@@ -682,7 +682,7 @@ The initial automated checks should verify:
 - Domain modules do not import Axum.
 - Domain modules do not import Infrastructure.
 - Application modules do not import Infrastructure implementations.
-- Interface handlers do not execute direct SQL.
+- Presentation handlers do not execute direct SQL.
 - Cross-domain access does not target private persistence.
 - No circular domain application dependency exists.
 - Shared modules do not accumulate business entities and policies.
@@ -731,9 +731,9 @@ Every pull request that introduces or changes dependencies should be reviewed ag
 ### Layer boundaries
 
 - [ ] Domain code does not depend on Infrastructure.
-- [ ] Domain code does not depend on Interface.
+- [ ] Domain code does not depend on Presentation.
 - [ ] Application code does not depend on concrete infrastructure adapters.
-- [ ] Interface handlers invoke application capabilities.
+- [ ] Presentation handlers invoke application capabilities.
 - [ ] Infrastructure implements inner-layer ports.
 
 ### Domain boundaries
@@ -770,7 +770,7 @@ Every pull request that introduces or changes dependencies should be reviewed ag
 | DEP-004 | No direct cross-domain persistence | Proposed — Pending Approval |
 | DEP-005 | No circular domain dependencies | Proposed — Pending Approval |
 | DEP-006 | SQLx restricted to Infrastructure | Proposed — Pending Approval |
-| DEP-007 | Interface Layer terminology | Proposed — Pending Approval |
+| DEP-007 | Presentation Layer terminology | Confirmed by owner |
 | DEP-008 | Shared module restrictions | Proposed |
 | DEP-009 | Initial single application crate | Proposed — Pending Approval |
 | DEP-010 | Crate extraction criteria | Proposed |

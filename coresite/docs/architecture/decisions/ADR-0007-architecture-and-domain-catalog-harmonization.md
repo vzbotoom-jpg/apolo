@@ -1,12 +1,12 @@
-# ADR-0001 --- Proposed Harmonization Amendments
+# ADR-0007 --- architecture-and-domain-catalog-harmonization
 
 **Purpose:** Targeted amendment proposal for terminology and
 domain-boundary references.\
-**Status:** Draft for review; not applied to the repository.
+**Status:** Draft — terminology decision confirmed; domain catalog harmonization pending review.
 
 ## 1. Canonical architecture-layer terminology
 
-### Proposed replacement wording
+### Confirmed terminology decision
 
 CoreSite shall use the following Clean Architecture layer terminology
 consistently across architecture documentation and implementation:

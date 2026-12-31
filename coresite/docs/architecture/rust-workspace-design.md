@@ -202,7 +202,7 @@ Do not add dependencies merely because they appear in this example. Keep the act
 
 CoreSite uses four logical layers.
 
-**Proposed terminology:** `Interface Layer` is the standard name for the HTTP and external-entry adapter layer. ADR-0004 currently uses `Presentation Layer`; that terminology should be harmonized after approval.
+**Canonical terminology:** `Presentation Layer` is the standard name for the HTTP and external-entry adapter layer. The term `Interface` remains valid for application ports and programming interfaces, but is not a synonym for an architecture layer.
 
 ### 4.1 Domain Layer
 
@@ -271,7 +271,7 @@ Responsibilities:
 
 Infrastructure implements ports defined by the appropriate inner layer. It must not redefine domain ownership.
 
-### 4.4 Interface Layer
+### 4.4 Presentation Layer
 
 Location:
 
@@ -370,7 +370,7 @@ The responsibility matrix remains the authority for detailed ownership. Any chan
 ### 7.1 Allowed dependency direction
 
 ```text
-Interface Layer
+Presentation Layer
        |
        v
 Application Layer
@@ -386,7 +386,7 @@ Infrastructure Layer
 
 Bootstrap / Composition Root
        |
-       +------> Interface
+       +------> Presentation
        +------> Application
        +------> Infrastructure
 ```
@@ -695,7 +695,7 @@ Proposed checks:
 
 - Domain modules do not import infrastructure modules from other domains.
 - Domain modules do not depend on Axum or SQLx.
-- Interface handlers do not access repositories directly.
+- Presentation handlers do not access repositories directly.
 - Infrastructure implements inner-layer ports.
 - Cross-domain interactions use approved contracts.
 - Shared modules do not contain domain-owned business rules.
@@ -762,7 +762,7 @@ The sequence is **Proposed**. Do not begin a dependent implementation step while
 | RWD-01 | One initial application crate | Proposed — Pending Approval |
 | RWD-02 | Fifteen domain modules inside application crate | Proposed — Pending Approval |
 | RWD-03 | Four logical Clean Architecture layers | Proposed — Pending Approval |
-| RWD-04 | Standard layer name: Interface Layer | Proposed — Pending Approval |
+| RWD-04 | Standard layer name: Presentation Layer | Confirmed by owner |
 | RWD-05 | Exact module visibility policy | Proposed |
 | RWD-06 | Future crate extraction criteria | Proposed |
 | RWD-07 | SQLx version and features | TBD |
@@ -779,7 +779,7 @@ No item in this register is Approved unless separately recorded in the relevant 
 
 This document is ready for implementation approval only when:
 
-- [ ] ADR-0001 and ADR-0004 layer terminology is harmonized.
+- [ ] ADR-0001, ADR-0004, and related architecture documents use Presentation Layer consistently.
 - [ ] The four logical layers and their dependency directions are approved.
 - [ ] All 15 domain module boundaries are reviewed against the Domain Responsibility Matrix.
 - [ ] Each cross-domain capability has an identified provider.

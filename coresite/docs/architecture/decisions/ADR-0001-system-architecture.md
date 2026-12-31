@@ -138,7 +138,7 @@ Responsible for:
 Infrastructure implementations must satisfy interfaces defined
 by the appropriate inner layers.
 
-#### Interface Layer
+#### Presentation Layer
 
 Responsible for:
 
@@ -156,7 +156,7 @@ HTTP handlers must not contain core business logic.
 Dependencies must point inward.
 
 The Domain Layer must remain independent of the Application,
-Infrastructure, and Interface Layers.
+Infrastructure, and Presentation Layers.
 
 The Application Layer may depend on the Domain Layer.
 

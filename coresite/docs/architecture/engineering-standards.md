@@ -141,7 +141,7 @@ Each layer must expose errors appropriate to its responsibility.
 | Domain | Business invariant and state errors |
 | Application | Use-case and orchestration errors |
 | Infrastructure | Database, network, and adapter failures |
-| Interface | Transport response mapping |
+| Presentation | Transport response mapping |
 
 ### ENG-007 — Domain Errors
 

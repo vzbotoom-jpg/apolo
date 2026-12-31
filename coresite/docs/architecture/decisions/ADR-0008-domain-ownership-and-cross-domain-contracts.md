@@ -1,5 +1,4 @@
-# ADR-0004 --- Proposed Harmonization Amendments
-
+# ADR-0008 --- domain-ownership-and-cross-domain-contracts
 **Purpose:** Targeted amendment proposal for domain ownership and
 cross-domain contracts.\
 **Status:** Draft for review; not applied to the repository.

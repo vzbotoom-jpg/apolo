@@ -1,20 +1,87 @@
 
 [workspace]
 resolver = "3"
+
 members = [
     "apps/coresite-api",
+    "apps/coresite-cli",
+    "apps/coresite-worker",
+    "crates/core-common",
+    "crates/core-config",
+    "crates/core-contracts",
+    "crates/core-database",
+    "crates/core-kernel",
+    "crates/core-observability",
+    "crates/core-security",
 ]
 
 [workspace.package]
+version = "0.1.0"
 edition = "2024"
-license = "Proprietary"
 rust-version = "1.85"
+license = "Proprietary"
 
 [workspace.dependencies]
-axum = "0.8"
-tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "signal"] }
+rand_core = { version = "0.6", features = ["getrandom"] }
+# Async Runtime and HTTP
+tokio = { version = "1", features = [
+    "macros",
+    "rt-multi-thread",
+    "signal",
+    "net",
+    "sync",
+    "time",
+] }
+
+axum = { version = "0.8", features = ["json", "macros"] }
+
+# Serialization
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-tracing = "0.1"
-tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
 
+# Database
+sqlx = { version = "0.8", default-features = false, features = [
+    "runtime-tokio-rustls",
+    "mysql",
+    "macros",
+    "migrate",
+    "chrono",
+    "uuid",
+] }
+
+# Identifiers and Date/Time
+uuid = { version = "1", features = ["v4", "v7", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+
+# Error Handling
+thiserror = "2"
+
+# Configuration and Secrets
+config = { version = "0.15", default-features = false }
+secrecy = { version = "0.10", features = ["serde"] }
+
+# Authentication and Cryptography
+argon2 = "0.5"
+
+# Observability
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = [
+    "env-filter",
+    "fmt",
+    "json",
+] }
+
+# Development Profile
+[profile.dev]
+debug = 1
+
+[profile.test]
+debug = 1
+
+# Release Profile
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+panic = "abort"

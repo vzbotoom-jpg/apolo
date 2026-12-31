@@ -1,12 +1,74 @@
 
+# ==========================================
+# Cargo Build Artifacts
+# ==========================================
+
 /target/
-/.env
-/.env.*
-!/.env.example
+**/target/
 
-.idea/
-.vscode/settings.json
+# Rust compiler backup files
+**/*.rs.bk
 
-*.log
-.DS_Store
+# Cargo temporary files
+Cargo.lock.tmp
 
+# ==========================================
+# Environment Configuration
+# ==========================================
+
+.env
+.env.*
+!.env.example
+!.env.template
+
+# ==========================================
+# Local Application Data
+# ==========================================
+
+/data/
+/database-data/
+/logs/
+
+# ==========================================
+# Local Infrastructure State
+# ==========================================
+
+/infrastructure/environments/local/.state/
+/infrastructure/environments/local/data/
+
+# ==========================================
+# Test Artifacts
+# ==========================================
+
+/test-results/
+/coverage/
+
+# ==========================================
+# Profiling Artifacts
+# ==========================================
+
+*.profraw
+*.profdata
+
+# ==========================================
+# Temporary Files
+# ==========================================
+
+/tmp/
+/temp/
+/.cache/
+
+# ==========================================
+# Local Runtime Files
+# ==========================================
+
+*.pid
+*.sock
+*.lock.tmp
+
+# ==========================================
+# Benchmark Output
+# ==========================================
+
+/benchmark-results/
+/criterion/
